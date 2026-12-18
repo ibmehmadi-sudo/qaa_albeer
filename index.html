@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>قاع البير | أسرار بلا أسماء</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1724;--card:#132436;--ink:#eef6f8;--soft:#9fb6c3;--line:#264056;--acc:#6fd6c8}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;color:var(--ink);font:500 15px/1.65 'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg) radial-gradient(circle at 50% -10%,#1d4a5c 0,transparent 55%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 50% -10%,transparent 0 46px,#6fd6c80d 47px 48px)}
+main{position:relative;max-width:480px;margin:auto;padding:10px 10px max(8px,env(safe-area-inset-bottom));height:100vh;height:100dvh;display:flex;flex-direction:column}
+h1{font:600 1.5rem/1.3 'Reem Kufi',sans-serif;color:var(--acc);margin:2px 0 0}
+p{margin:0}
+.soft,small{color:var(--soft)}
+button{font:inherit;cursor:pointer;color:inherit;background:#ffffff0a;border:1px solid var(--line);border-radius:99px;padding:5px 14px}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#feed{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min-content;align-content:start;gap:8px;padding:2px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:100px;padding:9px;text-align:right;font-size:13px;line-height:1.55;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,#1a3247,#112132)}
+.tile:nth-child(3n+2){background:linear-gradient(160deg,#163a42,#10242f)}
+.tile:nth-child(3n){background:linear-gradient(160deg,#27314f,#151f35)}
+.tile:nth-child(-n+3){border-color:#6fd6c899}
+.tile span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tile small{font-size:11px}
+#bottom{flex:none;max-height:70%;overflow-y:auto;padding-top:8px}
+#bottom hr{display:none}
+#more{display:block;width:100%;margin-bottom:6px}
+form,article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin:6px 0}
+textarea,input:not([type=checkbox]){width:100%;font:inherit;font-size:16px;color:inherit;background:#0b1724;border:1px solid var(--line);border-radius:12px;padding:8px 10px;resize:none}
+input[type=checkbox]{accent-color:var(--acc)}
+label{font-size:13px}
+.main{display:block;width:100%;margin-top:6px;background:var(--acc);border:0;color:#08211f;font-weight:700}
+.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.c{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+#msg,#dmsg{color:var(--acc)}
+details{font-size:12px;color:var(--soft)}
+dialog{width:min(92vw,420px);max-height:85vh;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:24px}
+dialog::backdrop{background:#030a12cc}
+.tile .body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:0;border:0;background:none;border-radius:0;text-align:right;font-size:13px}
+.tile .foot{display:flex;gap:4px}
+.tile .foot button{flex:1;padding:4px 0;font-size:11px;white-space:nowrap}
+.clist{max-height:28vh;overflow-y:auto;overscroll-behavior:contain;margin-top:8px}
+.cmore{display:block;margin:6px auto 0;font-size:12px}
+article>.text{max-height:20vh;overflow-y:auto}
+.brand{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.brand h1{font-size:1.15rem;margin:0}
+.brand p{font-size:12px}
+#top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:2px 0 8px}
+#top #sbtn{justify-self:end;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:50%}
+.logo{display:flex;align-items:center;gap:6px;color:var(--acc)}
+.logo h1{font-size:1.3rem;margin:0}
+#q{margin-bottom:8px}
+#q[hidden]{display:none}
+.tile{min-height:84px;padding:7px;gap:4px}
+#feed{gap:6px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tile span{-webkit-line-clamp:5}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<span></span>
+<div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="16" cy="9" rx="11" ry="4"/><path d="M5 9v12c0 2.2 4.9 4 11 4s11-1.8 11-4V9"/><path d="M10 15c2 1 4 1.4 6 1.4s4-.4 6-1.4" opacity=".5"/></svg><h1>قاع البير</h1></div>
+<button id="sbtn" aria-label="بحث" aria-expanded="false">🔍</button>
+</header>
+<input id="q" type="search" maxlength="50" placeholder="ابحث في الأسرار" hidden>
+<div id="feed"></div>
+<div id="bottom">
+<hr>
+<div class="brand"><p class="soft">سرك في بير</p></div>
+<form id="new">
+<textarea id="secret" rows="2" maxlength="500" required placeholder="سرّي هو…"></textarea>
+<label><input type="checkbox" required style="width:auto"> عمري 18 سنة أو أكثر، وأوافق على الشروط وسياسة الخصوصية أدناه</label>
+<small style="display:block">لا تكتب أسماء أو أرقاماً أو أي معلومة تعرّف بك أو بغيرك.</small>
+<button class="main">انشر السر</button>
+</form>
+<p id="msg" role="status"></p>
+<details><summary>شروط الاستخدام وسياسة الخصوصية</summary>
+<p><b>المحظور:</b> ما يخالف أنظمة المملكة العربية السعودية، ومنها نظام مكافحة جرائم المعلوماتية، ويشمل ذلك التشهير، وكشف خصوصية الآخرين، والتهديد، والتحرش، وخطاب الكراهية، والمحتوى الإباحي، والمواضيع السياسية، وما يمس الأمن أو النظام العام أو القيم الدينية أو الآداب العامة أو حرمة الحياة الخاصة، والإعلانات.</p>
+<p><b>المسؤولية:</b> كاتب المحتوى مسؤول عنه. المحتوى لا يعبّر عن رأي إدارة الموقع. تُنشر المشاركات مباشرة دون مراجعة مسبقة، وللإدارة حذف أي مشاركة لاحقاً. لا تضمن الإدارة دقة المحتوى أو استمرار الخدمة، وذلك في الحدود التي يسمح بها النظام.</p>
+<p><b>الخصوصية:</b> لا نطلب اسماً أو بريداً أو رقماً. نحفظ النص ووقته، ومعرّفاً عشوائياً لمنع تكرار التصويت. قد يسجّل مزود الاستضافة وقاعدة البيانات عنوان IP وبيانات تقنية، وقد تكون خوادمهم خارج دولتك، لذا فالمجهولية ليست مطلقة. قد تُقدَّم البيانات للجهات المختصة عند طلب نظامي.</p>
+<p><b>حقوقك:</b> وفق نظام حماية البيانات الشخصية، لك أن تعرف ما نعالجه من بياناتك وتطلب الاطلاع عليه أو تصحيحه أو حذفه، ولك الشكوى لدى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا). تخضع هذه الشروط لأنظمة المملكة.</p>
+<p><b>الحذف والشكاوى:</b> <span>ciol98u8@gmail.com</span></p>
+</details>
+</div>
+</main>
+<dialog id="dlg"><button id="close">إغلاق</button><p id="dmsg" role="status"></p><div id="one"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+// ضع بيانات مشروعك هنا. إن تركتها فارغة يعمل الموقع تجريبياً على جهازك فقط
+const URL_ = 'https://ahqjoycywiproaglobuc.supabase.co', KEY = 'sb_publishable_TeYymOmadOQvVQNM73516Q_YZjdBGgr';
+const sb = URL_ && window.supabase ? supabase.createClient(URL_, KEY) : null;
+const $ = s => document.querySelector(s);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const me = load('voter', null) || crypto.randomUUID(); save('voter', me);
+const votes = load('votes', {});
+let demo = load('demo3', []), limit = 12, openId = null, q = '';
+const like = s => s.replace(/[%_\\]/g, m => '\\' + m);
+
+if (!sb && !demo.length) demo = [{"id": 1, "body": "قدمت استقالتي من شهرين وكل يوم ألبس وأطلع من البيت كأني رايح الدوام، وأقعد في المكتبة لين يخلص الوقت. أهلي ما يدرون.", "likes": 90, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 2, "body": "أنا اللي كنت أرسل الورد لأختي في عيد ميلادها كل سنة وأقول لها معجب مجهول، وهي للحين تدور عليه وتتخيل مين هو 😂", "likes": 91, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 3, "body": "طلعت مو متخرج. قلت للكل إني خلصت الجامعة وسووا لي حفلة تخرج، والحين كل ما شفت أبوي فرحان أحس إني بنفجر.", "likes": 92, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 4, "body": "لقيت محفظة فيها مبلغ كبير قدام المسجد، رجعتها فاضية إلا من الأوراق، وللحين ما قدرت أنام مرتاح من يومها.", "likes": 93, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 5, "body": "أكلم بنت الجيران كل ليل ببرنامج مجهول من سنة، وهي ما تدري إني جارها اللي كل يوم أسلم عليه الصبح.", "likes": 82, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 6, "body": "أنا اللي نشرت الإشاعة المشهورة في الحي قبل خمس سنوات، كانت مزحة وكبرت وصارت قصة، وما اعترفت لين الحين.", "likes": 83, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 7, "body": "تظاهرت إني أحب الرياضة عشان أعجب شخص في النادي، اشتركت سنة كاملة، والحين صرت أحب الرياضة أكثر منه 😅", "likes": 84, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 8, "body": "كتبت رسالة وداع لصديقي المقرب قبل لا يسافر وما عطيته إياها، وهي عندي في الدرج من ثلاث سنين.", "likes": 85, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 9, "body": "أنا صاحب الحساب المجهول اللي يرد على الكل بالنكت، وزملائي في الشغل يحبونه وما يدرون إنه جالس جنبهم.", "likes": 74, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 10, "body": "حاولت أطبخ كبسة لأهل خطيبتي وانحرقت، طلبتها من مطعم وحطيتها في قدري، وأكلوا ومدحوا نفسي، وللحين ما اعترفت.", "likes": 75, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 11, "body": "أخذت إجازة مرضية عشان أحضر مباراة، وطلعت في الكاميرا قدام مديري، وهو ضحك ولا قال شي، وأنا من يومها ما نمت.", "likes": 76, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 12, "body": "أعرف سر صديقي الكبير وكل ما شفته أبي أقوله، بس أخاف أخسره. وقلبي ما يرتاح من يومين.", "likes": 77, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 13, "body": "كل ما أحد يسألني وش تشتغل أغير الجواب، مرة مهندس ومرة طيار ومرة رجل أعمال، وأنا موظف استقبال 😂", "likes": 66, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 14, "body": "فزت بجائزة كبيرة في الشغل وقلت إنها حظ، والصدق إني تعبت عليها شهر كامل وما أحد درى.", "likes": 67, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 15, "body": "ضيعت خاتم أمي الغالي وأقول لها إنه عند الصايغ يتصلح، وأدور عليه كل يوم في كل مكان رحته.", "likes": 68, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 16, "body": "أنا اللي أرسل الرسائل المحفزة المجهولة في مجموعة العمل، وكل ما أحد رد من هذا الطيب؟ أضحك لحالي.", "likes": 69, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 17, "body": "قابلت شخص في الطيارة وقلنا نتواصل، وكتبت رقمه غلط. للحين أتخيل كيف كانت ممكن تكون حياتي لو كتبته صح.", "likes": 58, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 18, "body": "استخدمت اسم أخوي في حساب الألعاب وصرت مشهور، والحين الكل يكلمه بدالي ويحسبونه البطل، وأنا ساكت.", "likes": 59, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 19, "body": "أسمع أغاني الأطفال في سيارتي وأنا لحالي وأحفظها كلها، وأحياناً أغنيها وأنا واقف في الإشارة.", "likes": 60, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 20, "body": "سويت نفسي ما شفت رسالة الشباب مرتين عشان ما أدفع حساب المطعم، والحين أحس بذنب كبير.", "likes": 61, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 21, "body": "أنا اللي كسرت زجاج سيارة جاري بالكرة قبل عشر سنين، وكل ما شفت سيارته أخاف، وهو للحين ما يعرف.", "likes": 50, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 22, "body": "قلت لأبوي إني بأذاكر عند صاحبي، وكنت أجهز له مفاجأة عيد ميلاده، وانكشف كل شي، وبكى.", "likes": 51, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 23, "body": "أنا الشخص اللي يقرأ الرسائل ويقعد متصل ويسوي نفسه ما شافها، وأحياناً أرد بعد أسبوع وأقول انشغلت.", "likes": 52, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 24, "body": "تعلمت أصلح الأجهزة من اليوتيوب وفتحت ورشة صغيرة في البيت، وأهلي يحسبون إني أذاكر، وصار عندي زباين.", "likes": 53, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 25, "body": "كل ما أحد عزمني على قهوة أقول مشغول، والصدق إني أخاف أحس بالملل وما أعرف وش أقول.", "likes": 42, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 26, "body": "أحب أروح المطار وأقعد أتفرج على المسافرين وأتخيل قصصهم، وأحياناً أبكي لما أشوف أحد يستقبل أحد.", "likes": 43, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 27, "body": "قلت لزوجتي إني نسيت ذكرى زواجنا، والصدق إني مجهز لها مفاجأة، بس تفاجأت إنها كانت تعرف وتمثل.", "likes": 44, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 28, "body": "أتمرن قدام المرايا على كلامي قبل أي اجتماع مهم، وأحفظ حتى حركات يدي، ونجحت كل مرة.", "likes": 45, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 29, "body": "عندي حساب سري أنشر فيه قصايدي بدون اسم، وله متابعين، والكل في أسرتي يحبها ويقول من هذا الشاعر.", "likes": 34, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 30, "body": "أخذت عشرين ريال من جيب أخوي وأنا صغير وللحين أتذكرها، قررت أعطيه مبلغ كبير بدون ما يعرف السبب.", "likes": 35, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 31, "body": "تقدمت لوظيفة أحلامي من غير ما أقول لأحد، وجتني الموافقة اليوم، وخايف أقول لأهلي لأنها في مدينة ثانية.", "likes": 36, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 32, "body": "أستخدم نفس العذر لأي دعوة: ما أقدر أجي بسبب ظرف، وما عندي ولا ظرف، بس أبي أنام.", "likes": 37, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 33, "body": "كنت أظن إن صاحبي حاقد علي، طلع يعطيني الأفكار اللي أنجح فيها من غير ما أدري، وأنا بخلت عليه بالشكر.", "likes": 26, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 34, "body": "حطيت اسم حبيبتي السابقة كلمة سر جهازي، وكل ما فتحته أتذكرها، وما أغيرها لأني خايف أنساها.", "likes": 27, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 35, "body": "أحياناً أمشي في الشارع وأتظاهر إني أكلم أحد في الجوال، عشان ما أحد يكلمني أو يوقفني.", "likes": 28, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 36, "body": "ربحت جائزة في سحب وأنا ما شاركت، طلع صاحبي سجلني باسمي وما قال لي، والحين ما أعرف كيف أشكره.", "likes": 29, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 37, "body": "كنت أخبي أغراض زميلي في المكتب عشان أشوفه يدور عليها، والحين هو أقرب أصدقائي وما قدرت أقول له.", "likes": 18, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 38, "body": "كل ما مريت قدام بيت قديم في حينا أحس بحنين غريب، وما أدري ليش، يمكن لأني ما عشت فيه بس أحبه.", "likes": 19, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 39, "body": "حفظت رقم السواق اللي وصلني مرة في طريق مظلم وكان كريم معي، وأرسل له تهنئة في كل عيد بدون ما يعرف مين أنا.", "likes": 20, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 40, "body": "أحياناً أراجع كلام قلته قبل خمس سنين وأستحي منه، وكأن كل الناس للحين يتذكرونه، وهم نسوه من زمان.", "likes": 21, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 41, "body": "الكل يمدح ذكائي، بس الصدق إني أذاكر كل شي قبل الاجتماعات وأحفظه، وأخاف يسألوني سؤال خارج المحفوظ.", "likes": 10, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 42, "body": "وعدت نفسي أكتب كتاب، وكتبت عنوانه فقط، وقلت للكل إني ماسك المسودة، والحين الكل ينتظرها ويسألني.", "likes": 11, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 43, "body": "أرسلت رسالة حب كمزحة لشخص ما أعرفه، ورد علي بكلمة حلوة، وصرنا نتكلم كل يوم وصار صديق عزيز.", "likes": 12, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 44, "body": "اللي يعرفني يقول إني هادي، بس في سيارتي أصرخ وأغني وأسب الإشارات، وأطلع نظيف من كل ضغط.", "likes": 13, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 45, "body": "كل ما انهزمت في مباراة أبكي بعدها في الحمام، وأطلع أضحك وأقول ولا يهمك.", "likes": 2, "dislikes": 4, "comment_count": 0, "list": []}, {"id": 46, "body": "أخذت سلفة عشان أسافر، وقلت للكل إنها هدية من الشركة، والحين كل ما شفت القسط أقول وش جابني لهالرحلة، وبعدين أتذكر وأبتسم.", "likes": 3, "dislikes": 0, "comment_count": 0, "list": []}, {"id": 47, "body": "كنت أسرق الأكل من صحون الضيوف وأنا صغير، والحين أمي لحد اليوم تعتقد إنها كانت القطة.", "likes": 4, "dislikes": 1, "comment_count": 0, "list": []}, {"id": 48, "body": "أكتب لنفسي رسايل تشجيع وأخليها في الجيوب وأنساها، وأوقات أفتح الجيب وأحس إن أحد يحبني.", "likes": 5, "dislikes": 2, "comment_count": 0, "list": []}, {"id": 49, "body": "أظن إن جاري الجديد يشبه ممثل مسلسل قديم أحبه، وما أجرؤ أسأله، وأتعمد أطلع وقت طلعته عشان أسلم عليه.", "likes": 1, "dislikes": 3, "comment_count": 0, "list": []}, {"id": 50, "body": "لقيت رسالة قديمة من شخص رحل، ما قريتها كاملة لأني خايف أخلصها، وأقرأ منها سطر واحد كل سنة في ذكراه.", "likes": 1, "dislikes": 4, "comment_count": 0, "list": []}];
+const BAD = [["سكس", false], ["نيك", true], ["منيوك", false], ["شرموطه", false], ["عاهره", false], ["قحبه", false], ["دعاره", false], ["اباحي", false], ["اباحيه", false], ["بورن", false], ["طيز", false], ["زب", true], ["كس", true], ["عاري", false], ["عاريه", false], ["ممحونه", false], ["شهوه", false], ["porn", false], ["sex", false], ["xxx", false], ["nude", false], ["سياس", false], ["انتخاب", false], ["حكوم", false], ["وزير", false], ["وزراء", false], ["حزب", false], ["احزاب", false], ["معارض", false], ["مظاهره", false], ["مظاهرات", false], ["ثوره", false], ["ثورات", false], ["برلمان", false], ["احتجاج", false]];
+const BANMSG = 'النص يحتوي كلمات إباحية أو سياسية غير مسموحة في الموقع.';
+const norm = t => t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const BADRE = BAD.map(([w, exact]) => new RegExp(/^[a-z]+$/.test(w) ? `(^|[^a-z])${w}([^a-z]|$)` : `(^|[^ء-ي])[وفبلك]?(ال)?${w}${exact ? '' : '[ء-ي]{0,3}'}([^ء-ي]|$)`));
+const blocked = t => { const n = norm(t); return BADRE.some(x => x.test(n)) };
+const ok = r => { if (r.error) throw r.error; return r.data };
+const api = sb ? {
+  list: async () => { let x = sb.from('secrets').select('*'); if (q) x = x.ilike('body', `%${like(q)}%`); return ok(await x.order('score', {ascending:false}).order('created_at', {ascending:false}).limit(limit)) },
+  add: async body => ok(await sb.from('secrets').insert({body})),
+  report: async id => ok(await sb.rpc('report', {p_secret:id, p_voter:me})),
+  vote: async (id, v) => ok(await sb.rpc('vote', {p_secret:id, p_voter:me, p_value:v})),
+  comments: async id => ok(await sb.from('comments').select('body').eq('secret_id', id).order('created_at', {ascending:false}).limit(100)),
+  comment: async (id, body) => ok(await sb.from('comments').insert({secret_id:id, body}))
+} : {
+  list: async () => demo.filter(s => !q || s.body.includes(q)).map(s => ({...s, score: s.likes + s.dislikes + s.comment_count})).sort((a,b) => b.score - a.score || b.id - a.id).slice(0, limit),
+  report: async id => { demo = demo.filter(x => x.id !== id); save('demo3', demo) },
+  add: async body => { demo.push({id:Date.now(), body, likes:0, dislikes:0, comment_count:0, list:[]}); save('demo3', demo) },
+  vote: async (id, v) => { const s = demo.find(x => x.id === id), old = votes[id] || 0;
+    s.likes += (v === 1) - (old === 1); s.dislikes += (v === -1) - (old === -1); save('demo3', demo) },
+  comments: async id => [...demo.find(x => x.id === id).list].reverse(),
+  comment: async (id, body) => { const s = demo.find(x => x.id === id); s.list.push({body}); s.comment_count++; save('demo3', demo) }
+};
+
+// textContent يمنع حقن الأكواد
+function el(tag, text, cls) { const e = document.createElement(tag); e.textContent = text || ''; if (cls) e.className = cls; return e }
+const say = t => { $('#msg').textContent = t; $('#dmsg').textContent = t };
+async function run(fn) { try { say(''); await fn() } catch (e) { say(/banned_word/.test((e && e.message) || '') ? BANMSG : 'تعذّر التنفيذ. احذف أي أرقام أو روابط أو بريد، أو حاول بعد دقيقة.') } }
+
+async function render() {
+  const list = await api.list();
+  $('#feed').replaceChildren(...list.map(tile));
+  const cur = list.find(x => x.id === openId);
+  if (cur) await show(cur); else if ($('#dlg').open) $('#dlg').close();
+  if (!list.length) $('#feed').append(el('p', q ? 'لا توجد نتائج.' : 'لا توجد أسرار بعد. كن أول من يهمس.', 'soft'));
+  hasMore = list.length >= limit;
+  setTimeout(() => { const f = $('#feed'); if (hasMore && f.scrollHeight <= f.clientHeight + 40) more() }, 0);
+}
+
+function voteBtn(s, v) {
+  const on = votes[s.id] === v;
+  const b = el('button', v === 1 ? `${on ? '❤️' : '🤍'} ${s.likes}` : `👎 ${s.dislikes}`, on ? 'on' : '');
+  b.setAttribute('aria-label', v === 1 ? 'إعجاب' : 'عدم إعجاب');
+  b.setAttribute('aria-pressed', on);
+  b.onclick = () => run(async () => { b.disabled = true; const next = votes[s.id] === v ? 0 : v;
+    try { await api.vote(s.id, next); votes[s.id] = next; save('votes', votes); await render() }
+    finally { b.disabled = false } });
+  return b;
+}
+
+const preview = t => { const w = t.split(/\s+/); return w.length > 15 ? w.slice(0, 15).join(' ') + '…' : t };
+
+function tile(s) {
+  const t = el('div', '', 'tile'), open = el('button', '', 'body'), foot = el('div', '', 'foot');
+  open.append(el('span', preview(s.body)), el('small', `💬 ${s.comment_count}`));
+  open.onclick = () => run(async () => { openId = s.id; $('#dlg').showModal(); await show(s) });
+  foot.append(voteBtn(s, 1), voteBtn(s, -1));
+  t.append(open, foot);
+  return t;
+}
+
+async function show(s) {
+  const a = card(s);
+  $('#one').replaceChildren(a);
+  await openComments(s, a.lastChild, a.querySelector('.cbtn'));
+}
+$('#close').onclick = () => $('#dlg').close();
+$('#dlg').onclose = () => { openId = null; $('#dmsg').textContent = '' };
+
+function card(s) {
+  const a = el('article'), row = el('div', '', 'row'), box = el('div');
+  const c = el('button', `💬 ${s.comment_count}`, 'cbtn');
+  c.onclick = () => run(() => openComments(s, box, c));
+  const rep = el('button', 'إبلاغ');
+  rep.onclick = () => run(async () => { rep.disabled = true; await api.report(s.id); rep.textContent = 'وصل بلاغك' });
+  row.append(voteBtn(s, 1), voteBtn(s, -1), c, rep);
+  a.append(el('p', s.body, 'text'), row, box);
+  return a;
+}
+
+async function openComments(s, box, btn) {
+  const items = await api.comments(s.id);
+  const f = el('form'), i = el('input'), send = el('button', 'أضف التعليق', 'main');
+  i.required = true; i.maxLength = 300; i.placeholder = 'تعليقك';
+  f.append(i, send);
+  f.onsubmit = e => { e.preventDefault(); if (!i.value.trim()) return;
+    if (blocked(i.value)) return say(BANMSG);
+    run(async () => { send.disabled = true;
+      try { await api.comment(s.id, i.value.trim()); btn.textContent = `💬 ${++s.comment_count}`; await openComments(s, box, btn) }
+      finally { send.disabled = false } }) };
+  const list = el('div', '', 'clist'), moreBtn = el('button', 'اضغط للمزيد', 'cmore');
+  let shown = 0;
+  const addMore = () => {
+    list.append(...items.slice(shown, shown + 3).map(x => el('p', x.body, 'text c')));
+    shown += 3; moreBtn.hidden = shown >= items.length;
+  };
+  moreBtn.type = 'button'; moreBtn.onclick = addMore; addMore();
+  box.replaceChildren(list, moreBtn, f);
+}
+
+$('#new').onsubmit = e => { e.preventDefault(); const body = $('#secret').value.trim(); if (!body) return;
+  if (blocked(body)) return say(BANMSG);
+  run(async () => { await api.add(body); $('#secret').value = ''; await render(); $('#msg').textContent = 'نُشر سرّك.' }) };
+let hasMore = false, busy = false;
+async function more() { if (busy || !hasMore) return; busy = true; limit += 12; await run(render); busy = false }
+$('#feed').addEventListener('scroll', e => { const f = e.target; if (f.scrollTop + f.clientHeight > f.scrollHeight - 250) more() }, {passive:true});
+let timer;
+$('#sbtn').onclick = () => { const b = $('#q'); b.hidden = !b.hidden; $('#sbtn').setAttribute('aria-expanded', !b.hidden);
+  if (b.hidden) { b.value = ''; q = ''; limit = 12; run(render) } else b.focus() };
+$('#q').oninput = e => { clearTimeout(timer); timer = setTimeout(() => { q = e.target.value.trim(); limit = 12; run(render) }, 350) };
+run(render);
+// تحديث تلقائي للأسرار دون مقاطعة القراءة أو التعليق
+setInterval(() => { if (!document.hidden && !$('#dlg').open) render().catch(() => {}) }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#dlg').open) render().catch(() => {}) });
+</script>
+</body>
+</html>
